@@ -41,6 +41,23 @@ yazi      = "latest"
 # datadog agent skills clis (pup)
 "github:datadog-labs/pup" = "latest"
 
+# --- Homebrew のパッケージ（Homebrew 本体は手動でインストールする） ---
+# 更新は brew upgrade か mise bootstrap packages upgrade。prune は宣言にないものを消すので注意
+[bootstrap.packages]
+"brew:awscli"                 = "latest"
+"brew:curl"                   = "latest"
+"brew:ffmpeg"                 = "latest"
+"brew:getsentry/tools/sentry" = "latest"
+"brew:git"                    = "latest"
+"brew:git-lfs"                = "latest"
+"brew:k1low/tap/mo"           = "latest"
+"brew:tree"                   = "latest"
+"brew:yt-dlp"                 = "latest"
+"brew:zsh"                    = "latest"
+
+"brew-cask:1password-cli"          = "latest"
+"brew-cask:session-manager-plugin" = "latest"
+
 # --- dotfiles（リポジトリ → $HOME のシンボリックリンク） ---
 # ~/.config/mise は `mise bootstrap --config-dir .config/mise` がディレクトリごとリンクする
 [dotfiles]
