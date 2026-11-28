@@ -11,28 +11,15 @@
 
 ## テスト駆動開発
 
-**必須**ワークフロー:
-1. まずテストを書く（RED）
-2. テストを実行 - 失敗すべき
-3. 最小限の実装を書く（GREEN）
-4. テストを実行 - パスすべき
-5. リファクタリング（IMPROVE）
-6. カバレッジを確認（80%以上）
+- TDD は必須。新機能もバグ修正も、テストを先に書いてから実装する。
+- 進め方は superpowers の test-driven-development に任せる。
+- 実装が終わったら、カバレッジが 80% 以上あることを確認する。
 
-## テスト失敗のトラブルシューティング
+## テストが失敗したとき
 
-1. `superpowers:systematic-debugging` スキルで体系的に調査
-2. テストの分離を確認
-3. モックが正しいか確認
-4. 実装を修正（テストが間違っている場合を除く）
+- テストが間違っている場合を除き、テストではなく実装を直す。
+- 原因の調査は superpowers の systematic-debugging に任せる。
 
-## スキルサポート
+## ローカルの skill
 
-### 標準スキル (Superpowers)
-- `superpowers:test-driven-development` - 新機能・バグ修正時に**積極的に**使用、テストファースト強制
-- `superpowers:systematic-debugging` - テスト失敗やバグ調査時に使用
-- `superpowers:verification-before-completion` - 完了宣言前の検証に使用
-
-### ローカル拡張スキル (dotfiles)
-- `rspec-tdd` - Rails / RSpec プロジェクトでのテスト駆動開発の手順やプロンプトとして利用
 - `playwright-cli` - E2Eテスト作成中に、ブラウザを開いてUIセレクタを調査・デバッグする際に必ず使用
