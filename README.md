@@ -109,7 +109,10 @@ mise の `[tools]` で扱わないものは、Homebrew のパッケージとし�
 | 種類 | 宣言しているもの |
 |------|----------------|
 | formula | awscli, curl, ffmpeg, git, git-lfs, openssl@3（sheldon が使う）, tree, yt-dlp, zsh |
-| cask | 1password-cli, session-manager-plugin |
+| cask（CLI） | 1password-cli, session-manager-plugin |
+| cask（アプリ） | claude, codex-app, docker-desktop, ghostty, google-chrome, visual-studio-code |
+
+アプリの cask は `[bootstrap.brew] adopt = true` で宣言している。すでに手で入れたアプリがあると、mise は置き換えずに管理下に取り込む（置き換えると macOS の権限の許可が外れることがあるため）。宣言しているアプリはどれも自分で更新するので、mise はインストール後に触らない。新しい Mac では、`mise bootstrap` がまとめてインストールする（Docker は `/usr/local/bin` にリンクを張るため、sudo のパスワードを聞かれる）。
 
 ```bash
 # 宣言と実際の状態を比べる
