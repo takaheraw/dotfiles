@@ -6,7 +6,8 @@
 examples/
 
 # agent skills managed by `npx skills install` (source of truth: skills-lock.json)
-.agents/
+.agents/*
+!.agents/.gitkeep
 .claude/skills/dd-*
 .claude/skills/postgres
 
