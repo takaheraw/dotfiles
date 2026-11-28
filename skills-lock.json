@@ -1,41 +1,47 @@
 {
-  "version": 1,
+  "version": 2,
   "skills": {
     "dd-apm": {
       "source": "datadog-labs/agent-skills",
+      "commit": "08f698841e0dfbba09832296f20f13faa44680eb",
       "sourceType": "github",
       "skillPath": "dd-apm/SKILL.md",
-      "computedHash": "d8866e4501240a7702cb553428e231de4ed04fa301f03a8e885f8b2b27509027"
+      "computedHash": "8bc5ba8f71b770f866ec08130ad4283e9d7da2384e3860f4b44e8553b18046ac"
     },
     "dd-docs": {
       "source": "datadog-labs/agent-skills",
+      "commit": "08f698841e0dfbba09832296f20f13faa44680eb",
       "sourceType": "github",
       "skillPath": "dd-docs/SKILL.md",
-      "computedHash": "0c2a584c08e2611e71cc2df9f991f68681a79ef707e4a3fe5e296daa94db1b81"
+      "computedHash": "1b41315bac2564c0ea64ee8bc5239561cb58c569c58b788ebff80a6594166543"
     },
     "dd-logs": {
       "source": "datadog-labs/agent-skills",
+      "commit": "08f698841e0dfbba09832296f20f13faa44680eb",
       "sourceType": "github",
       "skillPath": "dd-logs/SKILL.md",
-      "computedHash": "3c6cca0a63ddc578cb4e6f198f891442f06144c8b3d82a72ba1a23ec0878819b"
+      "computedHash": "69b9c3f2c2cb4380ad1c0aeb8a474836959a854e29a678ee6a1ee2e40fc385f1"
     },
     "dd-monitors": {
       "source": "datadog-labs/agent-skills",
+      "commit": "08f698841e0dfbba09832296f20f13faa44680eb",
       "sourceType": "github",
       "skillPath": "dd-monitors/SKILL.md",
-      "computedHash": "9af8e93f729790c665d7deeb29a496f0e53684b4e1a4974b129c05a99865e2fa"
+      "computedHash": "79daa446b63497e401781959d441695de5226f4d921a7375805841d05f78c985"
     },
     "dd-pup": {
       "source": "datadog-labs/agent-skills",
+      "commit": "08f698841e0dfbba09832296f20f13faa44680eb",
       "sourceType": "github",
       "skillPath": "dd-pup/SKILL.md",
-      "computedHash": "9a40c2e530747cab24e115b5571d49035da84136aef136ac4fac7facd19f0410"
+      "computedHash": "8c9b2765bf68f55977e899fe3a38c949c7dd0c4bf37a0d8acafb7e283c828a37"
     },
     "postgres": {
       "source": "planetscale/database-skills",
+      "commit": "f6ed002d03084cb39c01d1d58904d47a36f5322a",
       "sourceType": "github",
       "skillPath": "skills/postgres/SKILL.md",
-      "computedHash": "2acf9fae4fcdb6c392923708b67234828f8a9f10b10dfa5d228eaab6e9108245"
+      "computedHash": "16e451102fbc0c5daf2f8fe01c860b68a7fd272207f8f59ccf8dbfda98254442"
     }
   }
 }
