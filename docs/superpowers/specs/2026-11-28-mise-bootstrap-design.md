@@ -194,6 +194,14 @@ Claude の担当は次の 2 つ。
 4. `.claude/settings.json` を、Claude Code の実行中に symlink し直しても問題ないか。
 5. リンク元がまだ存在しない `[dotfiles]` エントリ（何もない状態での `~/.agents` など）が、bootstrap の実行全体を止めるのか、警告だけで進むのか。止める場合は、該当するエントリを `[dotfiles]` から外し、task の中で作るなどの代わりの方法を作業者が考える。
 
+### 検証結果（2026-11-28、隔離した仮の HOME、mise 2026.11.14）
+
+1. **OK**：`symlink-each` は、リンク元自体がシンボリックリンクのもの（`dd-pup`）について、「リポジトリ内のリンクを指すリンク」を作る。`~/.agents` 経由で解決され、`SKILL.md` を読める。ディレクトリは実ディレクトリとして作り、その中のファイルを 1 つずつリンクする（`install.sh` と同じ）。
+2. **OK（条件付き）**：`--from-dir` に既存の clone があれば、clone し直さずにそのまま使い、`~/.config/mise` をリンクする。ただし、clone の origin の URL が `--from` の URL と完全に一致しない場合はエラーになる。今の Mac の origin は `ssh://git@github.com/takaheraw/dotfiles.git` なので、フェーズ 1 では `--from` にこの URL をそのまま指定する。
+3. **OK**：`install.sh` が作ったリンクと同じ場所を指す既存のリンクは、`up to date` として扱われ、衝突にならない。
+4. 未確認（フェーズ 1 の dry-run で確認する。検証 3 から、リンク先が同じなら変更は起きないと見込んでいる）。
+5. **NG**：リンク元が存在しないエントリがあると、`mise dot apply` も `mise bootstrap` も `sources do not exist` のエラーで止まり、ほかのエントリも適用されない。clone した直後には `.agents/`（gitignore 対象）が存在しないので、このままでは何もない Mac での 1 回目が失敗する。**対応（Claude の判断）**：`.gitignore` を `.agents/` から `.agents/*` と `!.agents/.gitkeep` に変え、`.agents/.gitkeep` をコミットする。こうすると、clone した時点で `.agents/` が必ず存在する。`.claude/skills` の中の `dd-*` などは、`symlink-each` の走査対象に含まれないだけなので問題ない。
+
 ## TODO（今回の対象外、別の作業）
 
 - skills の配布方法の調査と再設計（`npx skills`、`gh skill`、`$HOME` に直接入れる方式など）。管理外の skills（yomiyasu、find-skills、japanese-tech-writing、cognitive-rhythm-writing、skill-creator、synced）の扱いも含む。
