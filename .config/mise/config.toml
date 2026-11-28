@@ -41,7 +41,7 @@ yazi      = "latest"
 # datadog agent skills clis (pup)
 "github:datadog-labs/pup" = "latest"
 
-# --- dotfiles（install.sh のシンボリックリンクと同じ配置） ---
+# --- dotfiles（リポジトリ → $HOME のシンボリックリンク） ---
 # ~/.config/mise は `mise bootstrap --config-dir .config/mise` がディレクトリごとリンクする
 [dotfiles]
 "~/.agents"               = {}
@@ -60,7 +60,7 @@ yazi      = "latest"
 "~/.zshrc"                = {}
 
 # --- bootstrap の最後に毎回実行する（何度実行しても同じ結果になること） ---
-# skills のインストールは install.sh から中身を変えずに移したもの（再設計は TODO）
+# skills のインストール方法の見直しは TODO
 [tasks.bootstrap]
 description = "agent skills をインストールし、生成物を dotfiles としてリンクする"
 dir = "{{env.HOME}}/ghq/github.com/takaheraw/dotfiles"

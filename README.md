@@ -4,21 +4,35 @@ macOS 開発環境の設定ファイル。mise + sheldon + XDG 準拠のディ�
 
 ## セットアップ
 
+新しい Mac では、Homebrew を手動でインストールしてから、次を実行する。
+
 ```bash
-git clone https://github.com/takaheraw/dotfiles.git ~/ghq/github.com/takaheraw/dotfiles
-cd ~/ghq/github.com/takaheraw/dotfiles
-./install.sh
+curl -fsSL https://mise.run | sh
+~/.local/bin/mise bootstrap --from https://github.com/takaheraw/dotfiles.git \
+  --from-dir ~/ghq/github.com/takaheraw/dotfiles --config-dir .config/mise
+exec zsh
 ```
 
-`install.sh` が以下を自動実行:
+`mise bootstrap` は `.config/mise/config.toml` の宣言に従って、次を順に行う。
 
-1. Homebrew インストール（未導入の場合）
-2. mise インストール（CLIツール・言語バージョン管理）
-3. sheldon インストール（zsh プラグイン管理）
-4. シンボリックリンク作成（dotfiles → `$HOME`）
-5. mise 管理ツールの一括インストール
+1. リポジトリを `~/ghq/github.com/takaheraw/dotfiles` に clone し、`~/.config/mise` をリポジトリの `.config/mise` にリンクする
+2. `[dotfiles]` のシンボリックリンクを作る（dotfiles → `$HOME`）
+3. `[tools]` のツールをインストールする（sheldon も含む）
+4. `[tasks.bootstrap]` を実行する（agent skills のインストールと、生成された skills のリンク）
 
-セットアップ後、シークレットを配置:
+clone は HTTPS で行われるので、SSH で push する場合は origin を変える。
+
+```bash
+git -C ~/ghq/github.com/takaheraw/dotfiles remote set-url origin ssh://git@github.com/takaheraw/dotfiles.git
+```
+
+マシン固有のファイルはリポジトリに含まれないので、必要に応じて手で作る。
+
+| ファイル | 用途 |
+|---------|------|
+| `~/.zshrc.local` | シークレット（トークンなど） |
+| `~/.zshenv.local` | マシン固有の環境変数・PATH |
+| `~/.config/git/config_work` | 仕事用の git ユーザー情報（`~/ghq/github.com-work/` 配下で `includeIf` により読み込まれる） |
 
 ```bash
 echo 'export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"' >> ~/.zshrc.local
@@ -28,7 +42,6 @@ echo 'export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"' >> ~/.zshrc.local
 
 ```
 dotfiles/
-├── install.sh                    # メインインストーラー
 ├── .gitignore
 ├── .zshenv                       # 環境変数・PATH・エイリアス
 ├── .zshrc                        # mise + sheldon（最小限）
@@ -37,10 +50,9 @@ dotfiles/
 │   ├── ghostty/config            # ターミナル設定
 │   ├── git/
 │   │   ├── config                # gitconfig（XDG 準拠）
-│   │   ├── config_work           # 仕事用 gitconfig
 │   │   └── ignore                # グローバル gitignore
 │   ├── hunk/config.toml          # diff pager 設定（テーマ・レイアウト）
-│   ├── mise/config.toml          # ツール定義
+│   ├── mise/config.toml          # ツール・dotfiles・bootstrap タスクの定義
 │   └── sheldon/plugins.toml      # zsh プラグイン定義
 ├── .zsh/
 │   ├── sync/
@@ -140,6 +152,10 @@ export GITHUB_PERSONAL_ACCESS_TOKEN="your_token"
 # シェル設定を反映
 exec zsh
 
-# シンボリックリンクを再作成（ファイル追加時）
-./install.sh
+# シンボリックリンクだけを確認・反映（ファイルを追加したら [dotfiles] にもエントリを足す）
+mise dot status
+mise dot apply
+
+# 全体を反映し直す（リンク → ツール → skills）。プロジェクトの設定が混ざらないよう ~ で実行する
+cd ~ && mise bootstrap
 ```
