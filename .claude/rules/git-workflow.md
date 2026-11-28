@@ -22,18 +22,9 @@
 - デフォルトブランチに直接コミット・プッシュしない
 - PR 作成時は全コミット履歴を分析し、包括的なサマリーを作成
 
-## 機能実装ワークフロー
+## 機能実装の進め方
 
-複数ファイルにまたがる機能追加・挙動変更では以下の順に進める。設定値の変更や数行の修正では、TDD・検証・コミットだけでよい。
-
-1. **発想**: `superpowers:brainstorming` スキルで要件・意図・設計を探索
-2. **計画**: `superpowers:writing-plans` スキルで実装計画を作成（依存関係・リスク特定、フェーズ分割）
-3. **TDD**: `superpowers:test-driven-development` スキルで RED → GREEN → REFACTOR サイクル
-4. **実行**: `superpowers:executing-plans` スキルでレビューチェックポイント付き実装
-5. **レビュー**: `superpowers:requesting-code-review` スキルで品質チェック
-6. **完了検証**: `superpowers:verification-before-completion` スキルで成功宣言前に検証
-7. **コミット**: `/commit` で論理単位に分割してコミット（push + PR まで一気通貫する場合は `/commit-push-pr`）
-
-## アトリビューション
-
-~/.claude/settings.json でグローバルに無効化済み。
+- **新規開発・追加開発**：superpowers の流れに乗る（brainstorming から始め、writing-plans、test-driven-development、executing-plans / subagent-driven-development、requesting-code-review、verification-before-completion、finishing-a-development-branch などを状況に応じて使う）。
+- **バグ修正**：規模にかかわらず TDD で進める。systematic-debugging で原因を特定し、まずバグを再現する失敗するテストを書いてから直す。改修が大きくなる場合は、設計と計画も行う。
+- **テストの対象がない変更**（設定ファイルやドキュメントだけの変更、dotfiles など）：設計や計画は省いてよい。動作確認の手順を示す。
+- コミットするときは `/commit` で論理単位に分ける。push と PR まで一気に行うときは `/commit-push-pr`。
