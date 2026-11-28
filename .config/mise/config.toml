@@ -7,18 +7,24 @@ min_version = "2026.11.14"
 
 [settings]
 dotfiles.root = "~/ghq/github.com/takaheraw/dotfiles"
+tool_update.global_auto = true   # グローバルのツールを自動更新する（指定した範囲の中で）
+idiomatic_version_file_enable_tools = ["node", "ruby"]   # .nvmrc / .node-version / .ruby-version を読む
+disable_backends = ["asdf", "vfox"]   # プラグインのコードを実行するバックエンドは使わない
+self_update.auto = true   # mise 本体を自動更新する（mise.run 版のみ有効）
 
 [tools]
 bat       = "latest"
 circleci  = "latest"
+codex     = "latest"
+copilot   = "latest"
 delta     = "latest"
 deno      = "latest"
-eza       = "latest"
 fd        = "latest"
 fzf       = "latest"
 gh        = "latest"
 ghq       = "latest"
 go        = "latest"
+hunk      = "latest"
 java      = "lts"
 jq        = "latest"
 lazygit   = "latest"
@@ -33,11 +39,8 @@ uv        = "latest"
 yazi      = "latest"
 
 # npm global packages managed by mise
-"npm:@github/copilot"    = "latest"
 "npm:@google/gemini-cli" = "latest"
-"npm:@openai/codex"      = "latest"
 "npm:@playwright/cli"    = "latest"
-"npm:hunkdiff"           = "latest"
 
 # GitHub Releases のバイナリ（Homebrew の tap は bottle がなく、mise ではソースビルドに失敗するため）
 "github:datadog-labs/pup"  = "latest"   # datadog agent skills の CLI
@@ -53,6 +56,7 @@ adopt = true
 [bootstrap.packages]
 "brew:awscli"    = "latest"
 "brew:curl"      = "latest"
+"brew:eza"       = "latest"   # macOS 向けバイナリの配布がなく、aqua はソースビルドになるため Homebrew の bottle を使う
 "brew:ffmpeg"    = "latest"
 "brew:git"       = "latest"
 "brew:git-lfs"   = "latest"
