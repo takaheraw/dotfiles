@@ -57,7 +57,7 @@ mise install --yes
 ### Tool Management Split
 
 - **mise** (`.config/mise/config.toml`): Languages, CLI tools, npm-distributed CLIs (`npm:` backend, e.g. hunk, AI CLIs) and GitHub releases (`github:` backend). The file is the source of truth for the tool list.
-- **Homebrew**: System-level tools not in mise (git, curl, awscli)
+- **Homebrew**: System-level tools not in mise (git, curl, awscli, zsh, ...), declared as `brew:` / `brew-cask:` in `[bootstrap.packages]` of `.config/mise/config.toml`. `mise bootstrap` installs missing ones but never upgrades (use `brew upgrade`). Never run `mise bootstrap packages prune` without `--dry-run`: it also removes undeclared Homebrew formulae
 - **sheldon** (`.config/sheldon/plugins.toml`): zsh plugins only (zsh-defer, autosuggestions, syntax-highlighting, pure prompt)
 
 ### Git Config
