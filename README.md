@@ -104,11 +104,22 @@ mise ls-remote <tool>
 
 ### Homebrew で管理しているツール
 
-mise で管理できないものは Homebrew:
+mise の `[tools]` で扱わないものは、Homebrew のパッケージとして `.config/mise/config.toml` の `[bootstrap.packages]` に宣言する（`brew:` が formula、`brew-cask:` が cask）。`mise bootstrap` が、足りないものをインストールする。
+
+| 種類 | 宣言しているもの |
+|------|----------------|
+| formula | awscli, curl, ffmpeg, git, git-lfs, sentry, mo, tree, yt-dlp, zsh |
+| cask | 1password-cli, session-manager-plugin |
 
 ```bash
-brew install git curl awscli
+# 宣言と実際の状態を比べる
+mise bootstrap packages status
+
+# 更新する（mise bootstrap 自体はアップグレードしない）
+brew upgrade
 ```
+
+`mise bootstrap packages prune` は、宣言にない formula を Homebrew で入れたものも含めて削除する。使うときは、先に `--dry-run` で確認する。
 
 ## シェル設定
 
