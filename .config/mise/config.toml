@@ -1,4 +1,8 @@
-# mise bootstrap 1 回でこのマシンを構築する（README 参照）
+# mise bootstrap 1 回でこのマシンを構築する:
+#   curl -fsSL https://mise.run | sh
+#   ~/.local/bin/mise bootstrap --from https://github.com/takaheraw/dotfiles.git \
+#     --from-dir ~/ghq/github.com/takaheraw/dotfiles --config-dir .config/mise
+# リポジトリのパス（--from-dir）は dotfiles.root と [tasks.bootstrap] の dir にも書いてある。変えるときは 3 か所をそろえる。
 min_version = "2026.11.14"
 
 [settings]
