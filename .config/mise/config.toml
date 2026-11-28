@@ -7,6 +7,7 @@ min_version = "2026.11.14"
 
 [settings]
 dotfiles.root = "~/ghq/github.com/takaheraw/dotfiles"
+tool_update.global_auto = true   # グローバルのツールを自動更新する（指定した範囲の中で）
 idiomatic_version_file_enable_tools = ["node", "ruby"]   # .nvmrc / .node-version / .ruby-version を読む
 disable_backends = ["asdf", "vfox"]   # プラグインのコードを実行するバックエンドは使わない
 self_update.auto = true   # mise 本体を自動更新する（mise.run 版のみ有効）
