@@ -46,6 +46,10 @@ yazi      = "latest"
 
 # --- Homebrew のパッケージ（Homebrew 本体は手動でインストールする） ---
 # 更新は brew upgrade か mise bootstrap packages upgrade。prune は宣言にないものを消すので注意
+# 手で入れた既存のアプリを置き換えずに取り込む（置き換えると macOS の権限の許可が外れることがあるため）
+[bootstrap.brew]
+adopt = true
+
 [bootstrap.packages]
 "brew:awscli"    = "latest"
 "brew:curl"      = "latest"
@@ -59,6 +63,9 @@ yazi      = "latest"
 
 "brew-cask:1password-cli"          = "latest"
 "brew-cask:session-manager-plugin" = "latest"
+
+# 開発系アプリ
+"brew-cask:codex-app" = "latest"
 
 # --- dotfiles（リポジトリ → $HOME のシンボリックリンク） ---
 # ~/.config/mise は `mise bootstrap --config-dir .config/mise` がディレクトリごとリンクする
