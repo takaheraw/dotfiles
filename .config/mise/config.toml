@@ -44,20 +44,20 @@ yazi      = "latest"
 # --- dotfiles（install.sh のシンボリックリンクと同じ配置） ---
 # ~/.config/mise は `mise bootstrap --config-dir .config/mise` がディレクトリごとリンクする
 [dotfiles]
-"~/.zshrc" = {}
-"~/.zshenv" = {}
-"~/.vimrc" = {}
-"~/.agents" = {}
+"~/.agents"               = {}
+"~/.claude/assets"        = { mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.claude/rules"         = { mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.claude/scripts"       = { mode = "symlink-each", exclude = [".DS_Store"] }
 "~/.claude/settings.json" = {}
-"~/.zsh" = { mode = "symlink-each", exclude = [".DS_Store"] }
-"~/.config/ghostty" = { mode = "symlink-each", exclude = [".DS_Store"] }
-"~/.config/git" = { mode = "symlink-each", exclude = [".DS_Store", "config_work"] }
-"~/.config/hunk" = { mode = "symlink-each", exclude = [".DS_Store"] }
-"~/.config/sheldon" = { mode = "symlink-each", exclude = [".DS_Store"] }
-"~/.claude/assets" = { mode = "symlink-each", exclude = [".DS_Store"] }
-"~/.claude/rules" = { mode = "symlink-each", exclude = [".DS_Store"] }
-"~/.claude/scripts" = { mode = "symlink-each", exclude = [".DS_Store"] }
-"~/.claude/skills" = { mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.claude/skills"        = { mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.config/ghostty"       = { mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.config/git"           = { mode = "symlink-each", exclude = [".DS_Store", "config_work"] }
+"~/.config/hunk"          = { mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.config/sheldon"       = { mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.vimrc"                = {}
+"~/.zsh"                  = { mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.zshenv"               = {}
+"~/.zshrc"                = {}
 
 # --- bootstrap の最後に毎回実行する（何度実行しても同じ結果になること） ---
 # skills のインストールは install.sh から中身を変えずに移したもの（再設計は TODO）
