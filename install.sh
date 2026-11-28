@@ -7,6 +7,15 @@ info() { printf '\033[34m[INFO]\033[0m %s\n' "$1"; }
 warn() { printf '\033[33m[WARN]\033[0m %s\n' "$1"; }
 ok()   { printf '\033[32m[ OK ]\033[0m %s\n' "$1"; }
 
+# --- Guard: machines migrated to `mise bootstrap` ---
+# ~/.config/mise is a directory symlink into this repo after migration. link_file would
+# resolve through it and replace the tracked config.toml with a symlink to itself.
+if [ -L "$HOME/.config/mise" ]; then
+  warn "~/.config/mise is a symlink: this machine is managed by 'mise bootstrap'."
+  warn "Run 'mise bootstrap' instead of install.sh."
+  exit 1
+fi
+
 # --- Homebrew ---
 if ! command -v brew &>/dev/null; then
   info "Installing Homebrew..."

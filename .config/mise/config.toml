@@ -1,31 +1,73 @@
+# mise bootstrap 1 回でこのマシンを構築する:
+#   curl -fsSL https://mise.run | sh
+#   ~/.local/bin/mise bootstrap --from https://github.com/takaheraw/dotfiles.git \
+#     --from-dir ~/ghq/github.com/takaheraw/dotfiles --config-dir .config/mise
+# リポジトリのパス（--from-dir）は dotfiles.root と [tasks.bootstrap] の dir にも書いてある。変えるときは 3 か所をそろえる。
+min_version = "2026.11.14"
+
+[settings]
+dotfiles.root = "~/ghq/github.com/takaheraw/dotfiles"
+
 [tools]
-node = "lts"
-pnpm = "latest"
-python = "3.12"
-ruby = "4.0.1"
+bat       = "latest"
+delta     = "latest"
+deno      = "latest"
+eza       = "latest"
+fd        = "latest"
+fzf       = "latest"
+gh        = "latest"
+ghq       = "latest"
+go        = "latest"
+java      = "21"
+jq        = "latest"
+lazygit   = "latest"
+node      = "lts"
+pnpm      = "latest"
+python    = "3.12"
+ripgrep   = "latest"
+ruby      = "4.0.1"
+sheldon   = "latest"
 terraform = "1.14.4"
-go = "latest"
-java = "21"
-deno = "latest"
-gh = "latest"
-ghq = "latest"
-fzf = "latest"
-jq = "latest"
-eza = "latest"
-ripgrep = "latest"
-delta = "latest"
-bat = "latest"
-fd = "latest"
-lazygit = "latest"
-yazi = "latest"
-uv = "latest"
+uv        = "latest"
+yazi      = "latest"
 
 # npm global packages managed by mise
-"npm:hunkdiff" = "latest"
-"npm:@playwright/cli" = "latest"
-"npm:@github/copilot" = "latest"
+"npm:@github/copilot"    = "latest"
 "npm:@google/gemini-cli" = "latest"
-"npm:@openai/codex" = "latest"
+"npm:@openai/codex"      = "latest"
+"npm:@playwright/cli"    = "latest"
+"npm:hunkdiff"           = "latest"
 
 # datadog agent skills clis (pup)
 "github:datadog-labs/pup" = "latest"
+
+# --- dotfiles（install.sh のシンボリックリンクと同じ配置） ---
+# ~/.config/mise は `mise bootstrap --config-dir .config/mise` がディレクトリごとリンクする
+[dotfiles]
+"~/.agents"               = {}
+"~/.claude/assets"        = { mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.claude/rules"         = { mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.claude/scripts"       = { mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.claude/settings.json" = {}
+"~/.claude/skills"        = { mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.config/ghostty"       = { mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.config/git"           = { mode = "symlink-each", exclude = [".DS_Store", "config_work"] }
+"~/.config/hunk"          = { mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.config/sheldon"       = { mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.vimrc"                = {}
+"~/.zsh"                  = { mode = "symlink-each", exclude = [".DS_Store"] }
+"~/.zshenv"               = {}
+"~/.zshrc"                = {}
+
+# --- bootstrap の最後に毎回実行する（何度実行しても同じ結果になること） ---
+# skills のインストールは install.sh から中身を変えずに移したもの（再設計は TODO）
+[tasks.bootstrap]
+description = "agent skills をインストールし、生成物を dotfiles としてリンクする"
+dir = "{{env.HOME}}/ghq/github.com/takaheraw/dotfiles"
+run = [
+  "npx -y skills add datadog-labs/agent-skills --skill dd-pup --skill dd-monitors --skill dd-logs --skill dd-apm --skill dd-docs --full-depth -y",
+  "npx -y skills add planetscale/database-skills --skill postgres --full-depth -y",
+  "if command -v playwright-cli >/dev/null 2>&1; then playwright-cli install --skills; else echo 'playwright-cli not found; skipping skill install' >&2; fi",
+  # dotfiles のステップは task より先に実行されるため、task が生成した skills をここでリンクする
+  "{{mise_bin}} dot apply --yes",
+]
