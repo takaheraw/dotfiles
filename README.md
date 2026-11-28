@@ -108,7 +108,7 @@ mise の `[tools]` で扱わないものは、Homebrew のパッケージとし�
 
 | 種類 | 宣言しているもの |
 |------|----------------|
-| formula | awscli, curl, ffmpeg, git, git-lfs, sentry, mo, openssl@3（sheldon が使う）, tree, yt-dlp, zsh |
+| formula | awscli, curl, ffmpeg, git, git-lfs, openssl@3（sheldon が使う）, tree, yt-dlp, zsh |
 | cask | 1password-cli, session-manager-plugin |
 
 ```bash

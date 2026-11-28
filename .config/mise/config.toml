@@ -38,23 +38,23 @@ yazi      = "latest"
 "npm:@playwright/cli"    = "latest"
 "npm:hunkdiff"           = "latest"
 
-# datadog agent skills clis (pup)
-"github:datadog-labs/pup" = "latest"
+# GitHub Releases のバイナリ（Homebrew の tap は bottle がなく、mise ではソースビルドに失敗するため）
+"github:datadog-labs/pup"  = "latest"   # datadog agent skills の CLI
+"github:getsentry/toolkit" = { version = "latest", version_prefix = "cli@", bin = "sentry" }   # sentry コマンド（リリースは toolkit の cli@x.y.z）
+"github:k1low/mo"          = "latest"
 
 # --- Homebrew のパッケージ（Homebrew 本体は手動でインストールする） ---
 # 更新は brew upgrade か mise bootstrap packages upgrade。prune は宣言にないものを消すので注意
 [bootstrap.packages]
-"brew:awscli"                 = "latest"
-"brew:curl"                   = "latest"
-"brew:ffmpeg"                 = "latest"
-"brew:getsentry/tools/sentry" = "latest"
-"brew:git"                    = "latest"
-"brew:git-lfs"                = "latest"
-"brew:k1low/tap/mo"           = "latest"
-"brew:openssl@3"              = "latest"   # sheldon（aqua 版）が動的リンクしている。消すと sheldon が起動しない
-"brew:tree"                   = "latest"
-"brew:yt-dlp"                 = "latest"
-"brew:zsh"                    = "latest"
+"brew:awscli"    = "latest"
+"brew:curl"      = "latest"
+"brew:ffmpeg"    = "latest"
+"brew:git"       = "latest"
+"brew:git-lfs"   = "latest"
+"brew:openssl@3" = "latest"   # sheldon（aqua 版）が動的リンクしている。消すと sheldon が起動しない
+"brew:tree"      = "latest"
+"brew:yt-dlp"    = "latest"
+"brew:zsh"       = "latest"
 
 "brew-cask:1password-cli"          = "latest"
 "brew-cask:session-manager-plugin" = "latest"
