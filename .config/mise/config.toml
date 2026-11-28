@@ -64,8 +64,13 @@ adopt = true
 "brew-cask:1password-cli"          = "latest"
 "brew-cask:session-manager-plugin" = "latest"
 
-# 開発系アプリ
-"brew-cask:codex-app" = "latest"
+# 開発系アプリ（どれも自動更新するので、mise はインストール後に触らない）
+"brew-cask:claude"             = "latest"
+"brew-cask:codex-app"          = "latest"
+"brew-cask:docker-desktop"     = "latest"
+"brew-cask:ghostty"            = "latest"
+"brew-cask:google-chrome"      = "latest"
+"brew-cask:visual-studio-code" = "latest"
 
 # --- dotfiles（リポジトリ → $HOME のシンボリックリンク） ---
 # ~/.config/mise は `mise bootstrap --config-dir .config/mise` がディレクトリごとリンクする
