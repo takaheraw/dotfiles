@@ -51,6 +51,7 @@ yazi      = "latest"
 "brew:git"                    = "latest"
 "brew:git-lfs"                = "latest"
 "brew:k1low/tap/mo"           = "latest"
+"brew:openssl@3"              = "latest"   # sheldon（aqua 版）が動的リンクしている。消すと sheldon が起動しない
 "brew:tree"                   = "latest"
 "brew:yt-dlp"                 = "latest"
 "brew:zsh"                    = "latest"
