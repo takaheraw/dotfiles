@@ -35,5 +35,4 @@
 
 ### ローカル拡張スキル (dotfiles)
 - `rspec-tdd` - Rails / RSpec プロジェクトでのテスト駆動開発の手順やプロンプトとして利用
-- `e2e-testing` - Playwrightを用いたE2Eテストの設計（Page Object Model等）やFlaky対策時に参照
 - `playwright-cli` - E2Eテスト作成中に、ブラウザを開いてUIセレクタを調査・デバッグする際に必ず使用
