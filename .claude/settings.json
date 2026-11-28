@@ -239,6 +239,16 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$CLAUDE_ENV_FILE\" ] && echo 'eval \"$(\"$HOME\"/.local/bin/mise hook-env -s zsh)\"' >> \"$CLAUDE_ENV_FILE\"; true"
+          }
+        ]
+      }
     ]
   },
   "statusLine": {
