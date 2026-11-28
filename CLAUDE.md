@@ -42,7 +42,6 @@ mise install --yes
 - `~/.config/mise` itself is a directory symlink to `.config/mise` (created by `--config-dir`)
 - A `[dotfiles]` entry whose source does not exist aborts the whole bootstrap; `.agents/.gitkeep` keeps the gitignored `.agents/` present in fresh clones
 - Conflicting real files stop the apply (no automatic `*.backup`); resolve them by hand
-- `install.sh` is legacy (removed after the fresh-machine check) and exits immediately on migrated machines
 
 ### Shell Loading Order
 
