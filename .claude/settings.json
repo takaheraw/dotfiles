@@ -4,7 +4,7 @@
   "env": {
     "BASH_DEFAULT_TIMEOUT_MS": "600000",
     "CLAUDE_BASH_MAINTAIN_PROJECT_WORKING_DIR": "1",
-    "SHELL": "/opt/homebrew/bin/zsh"
+    "CLAUDE_CODE_SHELL": "/opt/homebrew/bin/zsh"
   },
   "attribution": {
     "commit": "",
