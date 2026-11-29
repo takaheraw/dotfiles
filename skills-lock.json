@@ -35,13 +35,6 @@
       "sourceType": "github",
       "skillPath": "dd-pup/SKILL.md",
       "computedHash": "8c9b2765bf68f55977e899fe3a38c949c7dd0c4bf37a0d8acafb7e283c828a37"
-    },
-    "postgres": {
-      "source": "planetscale/database-skills",
-      "commit": "f6ed002d03084cb39c01d1d58904d47a36f5322a",
-      "sourceType": "github",
-      "skillPath": "skills/postgres/SKILL.md",
-      "computedHash": "16e451102fbc0c5daf2f8fe01c860b68a7fd272207f8f59ccf8dbfda98254442"
     }
   }
 }

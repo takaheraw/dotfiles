@@ -101,7 +101,6 @@ description = "agent skills をインストールし、生成物を dotfiles と
 dir = "{{env.HOME}}/ghq/github.com/takaheraw/dotfiles"
 run = [
   "npx -y skills add datadog-labs/agent-skills --skill dd-pup --skill dd-monitors --skill dd-logs --skill dd-apm --skill dd-docs --full-depth -y",
-  "npx -y skills add planetscale/database-skills --skill postgres --full-depth -y",
   "if command -v playwright-cli >/dev/null 2>&1; then playwright-cli install --skills; else echo 'playwright-cli not found; skipping skill install' >&2; fi",
   # dotfiles のステップは task より先に実行されるため、task が生成した skills をここでリンクする
   "{{mise_bin}} dot apply --yes",
