@@ -175,6 +175,10 @@
       "Read(**/*password*)",
       "Read(**/.aws/**)",
       "Read(**/.ssh/id_*)",
+      "Read(~/.aws/**)",
+      "Read(~/.ssh/id_*)",
+      "Read(~/.zshrc.local)",
+      "Read(~/.zshenv.local)",
       "Edit(**/.env*)",
       "Edit(**/secrets/**)"
     ],
