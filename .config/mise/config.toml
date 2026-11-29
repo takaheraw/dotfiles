@@ -41,6 +41,7 @@ yazi      = "latest"
 # npm global packages managed by mise
 "npm:@google/gemini-cli" = "latest"
 "npm:@playwright/cli"    = "latest"
+"npm:skills"             = "1.9.1"    # agent skills の CLI。lock の形式や挙動が変わらないよう版を固定する（上げるときは mise outdated --bump で確認）
 
 # GitHub Releases のバイナリ（Homebrew の tap は bottle がなく、mise ではソースビルドに失敗するため）
 "github:datadog-labs/pup"  = "latest"   # datadog agent skills の CLI
@@ -95,13 +96,25 @@ adopt = true
 "~/.zshrc"                = {}
 
 # --- bootstrap の最後に毎回実行する（何度実行しても同じ結果になること） ---
-# skills のインストール方法の見直しは TODO
+# agent skills は skills-lock.json に記録したコミットから復元する（lock は変えない）。
+# 新しくするときは `skills update` を手で実行し、lock の差分を見てからコミットする。
 [tasks.bootstrap]
 description = "agent skills をインストールし、生成物を dotfiles としてリンクする"
 dir = "{{env.HOME}}/ghq/github.com/takaheraw/dotfiles"
 run = [
-  "npx -y skills add datadog-labs/agent-skills --skill dd-pup --skill dd-monitors --skill dd-logs --skill dd-apm --skill dd-docs --full-depth -y",
+  "skills experimental_install --frozen-lockfile -a claude-code",
   "if command -v playwright-cli >/dev/null 2>&1; then playwright-cli install --skills; else echo 'playwright-cli not found; skipping skill install' >&2; fi",
   # dotfiles のステップは task より先に実行されるため、task が生成した skills をここでリンクする
   "{{mise_bin}} dot apply --yes",
+]
+
+# バージョンアップは `mise run update` だけを覚えておく（忘れたら `mise tasks`）
+# skills CLI 自体の版（[tools] の npm:skills）は上げない。上げるときは mise upgrade --bump npm:skills（手順は README）
+[tasks.update]
+description = "ツール、Homebrew、agent skills をまとめて最新にする"
+dir = "{{env.HOME}}/ghq/github.com/takaheraw/dotfiles"
+run = [
+  "{{mise_bin}} bootstrap --upgrade",   # mise のツールと Homebrew を最新にする（bootstrap の task も実行される）
+  "skills update -p",                   # dd-* を最新にする
+  "git status --short",                 # skills-lock.json などに差分が出たら表示する。中身を見てからコミットする
 ]
