@@ -1,42 +1,15 @@
 {
   "mcpServers": {
-    "Context7": {
-      "command": "npx",
-      "args": ["-y", "@upstash/context7-mcp"]
-    },
-    "deepwiki": {
-      "command": "npx",
-      "args": ["-y", "mcp-deepwiki@latest"]
-    },
-    "sequential-thinking": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
-    },
-    "drawio": {
-      "command": "npx",
-      "args": ["@drawio/mcp"]
-    },
-    "rubydex": {
-      "type": "stdio",
-      "command": "bundle",
-      "args": [
-        "exec",
-        "rubydex_mcp"
-      ],
-      "env": {}
-    },
-    "awslabs.aws-pricing-mcp-server": {
+    "aws-mcp": {
       "command": "uvx",
+      "timeout": 100000,
+      "transport": "stdio",
       "args": [
-         "awslabs.aws-pricing-mcp-server@latest"
-      ],
-      "env": {
-        "FASTMCP_LOG_LEVEL": "ERROR",
-        "AWS_PROFILE": "default",
-        "AWS_REGION": "ap-northeast-1"
-      },
-      "disabled": false,
-      "autoApprove": []
+        "mcp-proxy-for-aws-cli@latest",
+        "https://aws-mcp.us-east-1.api.aws/mcp",
+        "--metadata",
+        "AWS_REGION=ap-northeast-1"
+      ]
     },
     "awslabs.cloudwatch-mcp-server": {
       "autoApprove": [],
@@ -51,42 +24,30 @@
       },
       "transportType": "stdio"
     },
-    "awslabs.security-agent-mcp-server": {
-      "command": "uvx",
-      "args": ["awslabs.security-agent-mcp-server@latest"],
-      "env": {
-        "AWS_PROFILE": "default",
-        "AWS_REGION": "ap-northeast-1",
-        "FASTMCP_LOG_LEVEL": "ERROR"
-      }
+    "datadog": {
+      "type": "http",
+      "url": "https://mcp.datadoghq.com/v1/mcp"
     },
-    "awslabs.billing-cost-management-mcp-server": {
-      "command": "uvx",
+    "drawio": {
+      "command": "npx",
       "args": [
-         "awslabs.billing-cost-management-mcp-server@latest"
-      ],
-      "env": {
-        "FASTMCP_LOG_LEVEL": "ERROR",
-        "AWS_PROFILE": "default",
-        "AWS_REGION": "ap-northeast-1"
-      },
-      "disabled": false,
-      "autoApprove": []
+        "@drawio/mcp"
+      ]
     },
-    "serena": {
+    "rubydex": {
       "type": "stdio",
-      "command": "uvx",
+      "command": "bundle",
       "args": [
-        "--from",
-        "git+https://github.com/oraios/serena",
-        "serena",
-        "start-mcp-server",
-        "--context",
-        "ide-assistant",
-        "--project",
-        "."
+        "exec",
+        "rubydex_mcp"
       ],
       "env": {}
+    },
+    "sentry": {
+      "command": "sentry",
+      "args": [
+        "mcp"
+      ]
     }
   }
 }
