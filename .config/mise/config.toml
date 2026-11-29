@@ -95,12 +95,13 @@ adopt = true
 "~/.zshrc"                = {}
 
 # --- bootstrap の最後に毎回実行する（何度実行しても同じ結果になること） ---
-# skills のインストール方法の見直しは TODO
+# agent skills は skills-lock.json に記録したコミットから復元する（lock は変えない）。
+# 新しくするときは `npx skills@1.9.1 update` を手で実行し、lock の差分を見てからコミットする。
 [tasks.bootstrap]
 description = "agent skills をインストールし、生成物を dotfiles としてリンクする"
 dir = "{{env.HOME}}/ghq/github.com/takaheraw/dotfiles"
 run = [
-  "npx -y skills add datadog-labs/agent-skills --skill dd-pup --skill dd-monitors --skill dd-logs --skill dd-apm --skill dd-docs --full-depth -y",
+  "npx -y skills@1.9.1 experimental_install --frozen-lockfile -a claude-code",
   "if command -v playwright-cli >/dev/null 2>&1; then playwright-cli install --skills; else echo 'playwright-cli not found; skipping skill install' >&2; fi",
   # dotfiles のステップは task より先に実行されるため、task が生成した skills をここでリンクする
   "{{mise_bin}} dot apply --yes",
