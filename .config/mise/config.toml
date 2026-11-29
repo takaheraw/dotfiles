@@ -107,3 +107,14 @@ run = [
   # dotfiles のステップは task より先に実行されるため、task が生成した skills をここでリンクする
   "{{mise_bin}} dot apply --yes",
 ]
+
+# バージョンアップは `mise run update` だけを覚えておく（忘れたら `mise tasks`）
+# skills CLI 自体の版（[tools] の npm:skills）は上げない。上げるときは mise outdated --bump で確認して手で書き換える
+[tasks.update]
+description = "ツール、Homebrew、agent skills をまとめて最新にする"
+dir = "{{env.HOME}}/ghq/github.com/takaheraw/dotfiles"
+run = [
+  "{{mise_bin}} bootstrap --upgrade",   # mise のツールと Homebrew を最新にする（bootstrap の task も実行される）
+  "skills update -p",                   # dd-* を最新にする
+  "git status --short",                 # skills-lock.json などに差分が出たら表示する。中身を見てからコミットする
+]

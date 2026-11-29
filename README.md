@@ -91,11 +91,13 @@ dotfiles/
 
 | やりたいこと | コマンド |
 |-------------|---------|
+| **すべてまとめて最新にする** | `mise run update`（mise のツール、Homebrew、agent skills。最後に差分が出たら、`git diff` で中身を見てからコミットする） |
 | mise のツールを最新にする | `mise upgrade`（`latest` は「インストール済みの最新」なので、これを実行しないと上がらない） |
 | Homebrew のパッケージを最新にする | `brew upgrade` |
-| まとめて最新にする | `mise bootstrap --upgrade` |
+| mise のツールと Homebrew をまとめて最新にする | `mise bootstrap --upgrade` |
+| agent skills（dd-*）を最新にする | dotfiles で `skills update -p` |
 
-アプリ（cask）は自分で更新するので、mise は触らない。
+アプリ（cask）は自分で更新するので、mise は触らない。skills CLI 自体の版（`[tools]` の `npm:skills`）は固定している。上げるときは `mise outdated --bump` で確認して手で書き換える。task の一覧は `mise tasks` で見られる。
 
 ### 掃除する
 
