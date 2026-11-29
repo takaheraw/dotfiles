@@ -109,7 +109,7 @@ run = [
 ]
 
 # バージョンアップは `mise run update` だけを覚えておく（忘れたら `mise tasks`）
-# skills CLI 自体の版（[tools] の npm:skills）は上げない。上げるときは mise outdated --bump で確認して手で書き換える
+# skills CLI 自体の版（[tools] の npm:skills）は上げない。上げるときは mise upgrade --bump npm:skills（手順は README）
 [tasks.update]
 description = "ツール、Homebrew、agent skills をまとめて最新にする"
 dir = "{{env.HOME}}/ghq/github.com/takaheraw/dotfiles"

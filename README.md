@@ -96,8 +96,9 @@ dotfiles/
 | Homebrew のパッケージを最新にする | `brew upgrade` |
 | mise のツールと Homebrew をまとめて最新にする | `mise bootstrap --upgrade` |
 | agent skills（dd-*）を最新にする | dotfiles で `skills update -p` |
+| skills CLI の版を上げる（普段は不要） | `mise upgrade --bump npm:skills` → `mise bootstrap` でエラーが出ないことと `skills-lock.json` の差分を確認 → コミット |
 
-アプリ（cask）は自分で更新するので、mise は触らない。skills CLI 自体の版（`[tools]` の `npm:skills`）は固定している。上げるときは `mise outdated --bump` で確認して手で書き換える。task の一覧は `mise tasks` で見られる。
+アプリ（cask）は自分で更新するので、mise は触らない。skills CLI 自体の版（`[tools]` の `npm:skills`）は固定していて、`mise run update` では上がらない。エラーが出たときや新しい機能を使いたいときだけ、上の手順で上げる。新しい版があるかは `mise outdated --bump` で見られる。task の一覧は `mise tasks` で見られる。
 
 ### 掃除する
 
